@@ -1,4 +1,4 @@
-function anyrk
+function rk4
     clc;        % Clear the command window
     clf;        % Clear the current figure window
     clear all;  % Remove all variables from the workspace
@@ -18,7 +18,7 @@ function anyrk
         k2 = h * f(t(i) + h/2, y(i) + k1/2);
         k3 = h * f(t(i) + h/2, y(i) + k2/2);
         k4 = h * f(t(i) + h, y(i) + k3);
-        
+
         % Compute next value of y using weighted average of slopes
         y(i+1) = y(i) + (k1 + 2*k2 + 2*k3 + k4) / 6;
     end
@@ -30,7 +30,7 @@ function anyrk
     plot(t, y, '-b', 'LineWidth', 1.5);   % Plot RK4 approximation with a solid blue line
     hold on;                              % Retain current plot to overlay the next plot
     stem(t, ey, '*r', 'MarkerSize', 7);   % Plot exact solution with red discrete stems
-    
+
     legend('Approximation Solution (RK4)', 'Exact Solution', 'Location', 'northwest');
     xlabel('t');
     ylabel('y(t)');

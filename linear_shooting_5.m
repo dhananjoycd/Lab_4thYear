@@ -1,4 +1,4 @@
-function linear_bvp_direct_method
+function linear_shooting_5
     clc;        % Clear the command window
     clf;        % Clear the current figure window
     clear all;  % Remove all variables from the workspace
@@ -48,7 +48,7 @@ function linear_bvp_direct_method
     % Step 6: Plot Numerical vs Exact Solution
     plot(x, y, '-b', 'LineWidth', 1.5);   % Blue solid line for numerical result
     hold on;                              % Retain current plot
-    stem(x, ey, '*k', 'MarkerSize', 6);   % Black discrete stems for exact result
+    stem(x, ey, '*r', 'MarkerSize', 6);   % Black discrete stems for exact result
     
     legend('Numerical Result (Linear Shooting)', 'Exact Result', 'Location', 'southwest');
     xlabel('x axis');
