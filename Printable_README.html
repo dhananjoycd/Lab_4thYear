@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Numerical Methods Laboratory README</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; }
+    body { max-width: 820px; margin: 48px auto; padding: 0 24px; color: #172033; line-height: 1.6; }
+    h1 { color: #12315a; }
+    .card { border: 1px solid #d8e0eb; border-radius: 12px; padding: 24px; background: #f8fafc; }
+    button { border: 0; border-radius: 8px; padding: 12px 18px; background: #1459a6; color: white; font-size: 16px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #0d427e; }
+    .note { color: #475569; font-size: 14px; }
+    #status { margin-left: 10px; font-size: 14px; }
+    #preview { margin-top: 28px; }
+    @page { size: A4; margin: 16mm 15mm 17mm; }
+    @media print {
+      body { max-width: none; margin: 0; padding: 0; font-size: 9.5pt; line-height: 1.42; }
+      .no-print { display: none !important; }
+      h1, h2, h3, h4 { color: #12315a; page-break-after: avoid; }
+      h1 { font-size: 21pt; } h2 { font-size: 16pt; border-bottom: 1px solid #dbe4ef; padding-bottom: 4px; }
+      h3 { font-size: 12pt; }
+      p, li { orphans: 3; widows: 3; }
+      a { color: #0758a6; text-decoration: none; }
+      img { max-width: 100%; height: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: 8pt; }
+      th, td { border: 1px solid #cbd5e1; padding: 4px 6px; vertical-align: top; }
+      tr, blockquote { break-inside: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; max-width: 100%;
+            background: #f3f6fa; border: 1px solid #d8e0eb; border-radius: 4px; padding: 7px;
+            font: 6.7pt/1.32 Consolas, "Courier New", monospace; tab-size: 4; break-inside: auto; }
+      code { font-family: Consolas, "Courier New", monospace; }
+      :not(pre) > code { background: #f1f5f9; padding: 1px 3px; }
+      pre code { white-space: inherit; }
+      blockquote { border-left: 3px solid #60a5fa; margin-left: 0; padding-left: 10px; color: #334155; }
+    }
+  </style>
+</head>
+<body>
+  <section class="no-print card">
+    <h1>Download this lab as a PDF</h1>
+    <p>This print view uses A4 paper with fixed margins. MATLAB code uses a compact monospaced font, and long lines wrap inside the printable area to avoid being cut off.</p>
+    <p>Click the button, then select <strong>Save as PDF</strong> as the printer in your browser dialog. The PDF keeps code selectable as text for copying; a static PDF cannot show an interactive one-click copy button.</p>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button><span id="status" role="status"></span>
+    <p class="note">For exact, syntax-preserving code, the original MATLAB <code>.m</code> files are available in the same project folder.</p>
+  </section>
+  <main id="preview"><p>Loading README…</p></main>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    const preview = document.getElementById('preview');
+    const status = document.getElementById('status');
+    fetch('./README.md')
+      .then(response => {
+        if (!response.ok) throw new Error('README.md could not be loaded.');
+        return response.text();
+      })
+      .then(markdown => {
+        if (!window.marked) throw new Error('Markdown renderer could not be loaded.');
+        preview.innerHTML = marked.parse(markdown, { gfm: true, breaks: false });
+        preview.querySelectorAll('img').forEach(img => {
+          const original = img.getAttribute('src');
+          if (original && !/^(?:[a-z]+:|\/\/|#)/i.test(original)) img.src = new URL(original.replace(/^\//, ''), location.href).href;
+        });
+        preview.querySelectorAll('a').forEach(link => {
+          const target = link.getAttribute('href');
+          if (target && !/^(?:[a-z]+:|\/\/|#)/i.test(target)) link.href = new URL(target.replace(/^\//, ''), location.href).href;
+        });
+      })
+      .catch(error => {
+        preview.innerHTML = '<p></p>';
+        preview.firstElementChild.textContent = error.message + ' Serve this folder locally, then reopen Printable_README.html.';
+        status.textContent = 'The PDF print view could not load.';
+      });
+    window.addEventListener('beforeprint', () => { status.textContent = ''; });
+  </script>
+</body>
+</html>

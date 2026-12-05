@@ -2,6 +2,9 @@
 
 Here is the pdf of index file: [INDEX.pdf](INDEX.pdf)
 
+> **Download a print-ready PDF:** [Open the A4 print view](Printable_README.html) · [View the print helper source](build_printable_pdf.py)
+>
+> This opens a print-ready A4 page with page margins and wrapped, monospaced code. Choose **Save as PDF** in the browser dialog. The code remains selectable in the PDF, although the PDF cannot have a clickable copy button.
 ## Type 01: Scalar Initial Value Problem (Classical RK4)
 
 ### 1. Problem - 01 (Full Question)
@@ -1209,3 +1212,32 @@ end
 #### Graphical Output
 
 ![MATLAB Graphical output](/figures/Figure_21.png)
+
+---
+
+
+---
+
+### Download / print this lab as A4 PDF
+
+[**Open the A4 print view and save as PDF**](Printable_README.html)
+
+The print view is sized for A4 paper, uses consistent page margins, and preserves MATLAB code as monospaced text. Long code lines wrap inside the page; if you need to copy code, use the source files linked in this README or select the text in your PDF viewer. In the browser print window, choose **Save as PDF** to download a PDF copy.
+## About the Author
+
+<div align="center">
+
+<img src="https://www.dhananjoy.dev/images/logo.png" alt="Dhananjoy Chandra Das" width="150" style="border-radius:50%;" />
+
+### Dhananjoy Chandra Das
+
+**Mathematics Student · Web Developer · Educator · Research Enthusiast**
+
+B.Sc. (Hons.) student in Mathematics at the **University of Rajshahi**, with interests in numerical computing, mathematical modeling, and problem-solving through code.
+
+[![Web](https://img.shields.io/badge/Portfolio-dhananjoy.dev-111827?style=for-the-badge&logo=vercel&logoColor=white)](https://www.dhananjoy.dev/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dhananjoycd)
+[![Facebook](https://img.shields.io/badge/Facebook-Follow-0866FF?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/official.dhananjoycd)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/8801609000223)
+
+</div>
