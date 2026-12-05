@@ -2,7 +2,8 @@
 
 Here is the pdf of index file: [INDEX.pdf](INDEX.pdf)
 
-> **Website:** [Open the interactive lab](https://dhananjoycd.github.io/Problem_Solve_Matlab_RU_4thYear/)
+> **Website:** [Open the interactive lab](https://dhananjoycd.github.io/Lab_4thYear/)
+
 ## Type 01: Scalar Initial Value Problem (Classical RK4)
 
 ### 1. Problem - 01 (Full Question)
@@ -1212,7 +1213,6 @@ end
 ![MATLAB Graphical output](/figures/Figure_21.png)
 
 ---
-
 
 ---
 
