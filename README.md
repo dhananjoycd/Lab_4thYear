@@ -584,7 +584,7 @@ end
 
 ### Problem - 10 (Full Question)
 
-## Approximate the solution of one dimensional heat equation $\frac{\partial u}{\partial t} = \frac{1}{\pi^2}\frac{\partial^2 u}{\partial x^2}$ , $0 < x < 1, t > 0$ which subject to the initial condition $u(x,0) = \cos\pi\left(x - \frac{1}{2}\right)$, $0 \le x \le 1$ and compare result at $t = 0.4$ to the actual solution $u(x,t) = e^{-t}\cos\pi\left(x - \frac{1}{2}\right)$
+Approximate the solution of one dimensional heat equation $\frac{\partial u}{\partial t} = \frac{1}{\pi^2}\frac{\partial^2 u}{\partial x^2}$ , $0 < x < 1, t > 0$ which subject to the initial condition $u(x,0) = \cos\pi\left(x - \frac{1}{2}\right)$, $0 \le x \le 1$ and compare result at $t = 0.4$ to the actual solution $u(x,t) = e^{-t}\cos\pi\left(x - \frac{1}{2}\right)$
 
 Changes for Question 10:
 
@@ -714,7 +714,7 @@ end
 
 ### Problem - 12 (Full Question)
 
-## Use Crank-Nicolson method to approximate the solution of the heat equation $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$, $0 < x < \pi$, $0 < t$, $u(0,t) = u(\pi,t) = 0$, $u(x,0) = \sin(x)$ and compare result to the actual solution $u(x,t) = e^{-t} \sin(x)$
+Use Crank-Nicolson method to approximate the solution of the heat equation $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$, $0 < x < \pi$, $0 < t$, $u(0,t) = u(\pi,t) = 0$, $u(x,0) = \sin(x)$ and compare result to the actual solution $u(x,t) = e^{-t} \sin(x)$
 
 Changes for Question 12:
 
@@ -846,7 +846,7 @@ end
 
 ### Problem - 15 (Full Question)
 
-## Approximate one dimensional wave equation $\frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 u}{\partial x^2}$ , $0 < x < \pi, t > 0$ which subject to the initial condition $u(x,0) = \sin(x)$ and $\frac{\partial u(x,0)}{\partial t} = 0$ for all $0 \le x \le 1$ and the boundary conditions $u(0,t) = u(1,t) = 0, t > 0$ and compare the result at $t = 0.04$ to the actual solution $u(x,t) = \cos(t)\sin(x)$
+Approximate one dimensional wave equation $\frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 u}{\partial x^2}$ , $0 < x < \pi, t > 0$ which subject to the initial condition $u(x,0) = \sin(x)$ and $\frac{\partial u(x,0)}{\partial t} = 0$ for all $0 \le x \le 1$ and the boundary conditions $u(0,t) = u(1,t) = 0, t > 0$ and compare the result at $t = 0.04$ to the actual solution $u(x,t) = \cos(t)\sin(x)$
 
 **Changes for Question 15:**
 
@@ -867,7 +867,7 @@ z = sin(x);
 
 ### Problem - 16 (Full Question)
 
-## Approximate one dimensional wave equation $\frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 u}{\partial x^2}$ , $0 < x < 1, t > 0$ which subject to the initial condition $u(x,0) = \sin^3(\pi x)$ and $\frac{\partial u(x,0)}{\partial t} = 0$ for all $0 \le x \le 1$ and the boundary conditions $u(0,t) = u(1,t) = 0, t > 0$ and compare the result at $t = 0.04$ to the actual solution: $u(x,t) = \frac{3}{4} \sin(\pi x) \cos(\pi t) - \frac{1}{4} \sin 3\pi x \cos 3\pi t$
+Approximate one dimensional wave equation $\frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 u}{\partial x^2}$ , $0 < x < 1, t > 0$ which subject to the initial condition $u(x,0) = \sin^3(\pi x)$ and $\frac{\partial u(x,0)}{\partial t} = 0$ for all $0 \le x \le 1$ and the boundary conditions $u(0,t) = u(1,t) = 0, t > 0$ and compare the result at $t = 0.04$ to the actual solution: $u(x,t) = \frac{3}{4} \sin(\pi x) \cos(\pi t) - \frac{1}{4} \sin 3\pi x \cos 3\pi t$
 
 **Changes for Question 16:**
 
@@ -885,3 +885,327 @@ v2(i) = ((3/4)*sin(pi*x(i))*cos(pi*tf)) - ((1/4)*sin(3*pi*x(i))*cos(3*pi*tf));
 % In the first sub-function:
 z = (sin(pi * x))^3;
 ```
+
+## Type 07: Laplace Equations
+
+### Problem - 17 (Full Question)
+
+Approximate the solution of the laplace equation $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$, $0 < y < 1$, $1 < x < 2$; subject to the condition $u(x,0) = 2\ln x$ and $u(x,1) = \ln(x^2+1)$, $1 \le x \le 2$ and $u(1,y) = \ln(y^2+1)$, $u(2,y) = \ln(y^2+4)$, $0 \le y \le 1$. Using the finite difference algorithm. Compare the result to the actual solution $u(x,y) = \ln(x^2+y^2)$
+
+### 2. Code with Comments
+
+```matlab
+function laplace_17
+clc;  clf; clear all;
+
+% Step 1: Define grid size and spatial domain [a,b] x [c,d]
+m = 10; n = 10;         % Grid points along x-axis and y-axis
+a = 1; b = 2;           % x-domain: 1 < x < 2
+c = 0; d = 1;           % y-domain: 0 < y < 1
+
+u = zeros(m,n);        % Pre-allocate potential matrix
+x = linspace(a, b, m);  % x-coordinates
+y = linspace(c, d, n);  % y-coordinates
+
+% Step 2: Apply Boundary Conditions on all 4 edges
+for i = 1:m
+    u(i, 1) = 2 * log(x(i));            % Bottom edge: u(x, 0)
+    u(i, n) = log(x(i)^2 + 1);          % Top edge: u(x, 1)
+end
+
+for j = 2:n
+    u(1, j) = log(y(j)^2 + 1);          % Left edge: u(1, y)
+    u(m, j) = log(y(j)^2 + 4);          % Right edge: u(2, y)
+end
+
+% Step 3: Gauss-Seidel / Jacobi Iterative Method to solve Laplace Equation
+tol = 0.0001;           % Convergence tolerance
+for k = 1:1000
+    temp1 = u;          % Store previous iteration values
+    for i = 2:m-1
+        for j = 2:n-1
+            % 5-point finite difference average formula
+            u(i, j) = (u(i+1, j) + u(i-1, j) + u(i, j+1) + u(i, j-1)) / 4;
+        end
+    end
+    % Check if maximum difference between iterations is less than tolerance
+    if max(max(abs(u - temp1))) < tol
+        fprintf('Converged in %d iterations.\n', k);
+        disp('Numerical Solution Matrix u'':');
+        disp(num2str(u', '%10.5f'));
+        break;
+    end
+end
+
+% Step 4: Figure 1 - 3D Surface Plot
+figure(1);
+surfc(x, y, u'); colorbar; grid on;
+xlabel('x-axis'); ylabel('y-axis'); zlabel('u(x,y)');
+title('3D Solution of Laplace Equation');
+
+% Step 5: Figure 2 - 2D Comparison with Exact Solution
+z = zeros(m,n);
+for i = 1:m
+    for j = 1:n
+        z(i, j) = f(x(i), y(j));        % Compute exact values
+    end
+end
+figure(2);
+h1 = plot(x, z, '*y'); hold on;
+h2 = plot(x, u, '-r'); grid on;
+legend([h1(1), h2(1)], {'Exact Solution', 'Numerical Solution'});
+xlabel('X-axis'); ylabel('u(x,y)');
+title('Laplace Equation: Numerical vs Exact');
+hold off;
+end
+
+% Sub-function: Exact Solution u(x, y) = ln(x^2 + y^2)
+function z = f(x, y)
+    z = log(x^2 + y^2);
+end
+```
+
+### 3. Output Section
+
+#### Numerical Output (Command Window)
+
+![MATLAB Command Window output](/numerical_output/p17.PNG)
+
+#### Graphical Output
+
+![MATLAB Graphical output](/figures/Figure_17a.png)
+![MATLAB Graphical output](/figures/Figure_17b.png)
+
+### Problem - 18 (Full Question)
+
+Approximate the solution of the laplace equation $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$, $0 < y < 1$, $0 < x < 1$ subject to the condition $u(x,0) = 0$ and $u(x,1) = x$, $0 \le x \le 1$ and $u(0,y) = 0$, $u(1,y) = y$, $0 \le y \le 1$. Using the finite difference algorithm. Compare the result to the actual solution $u(x,y) = xy$.
+
+**Changes for Question 18:**
+
+- Set $a = 0$ and $b = 1$.
+- In the boundary condition loop, set `u(i, 1) = 0`, `u(i, n) = x(i)`, `u(1, j) = 0`, and `u(m, j) = y(j)`.
+- In the sub-function below, set $z = x \cdot y$.
+
+```matlab
+% Changes for Question 18:
+a = 0; b = 1;
+
+% In the boundary condition loop:
+u(i, 1) = 0;
+u(i, n) = x(i);
+u(1, j) = 0;
+u(m, j) = y(j);
+
+% In the sub-function below:
+z = x * y;
+```
+
+### Problem - 19 (Full Question)
+
+Approximate the solution of the laplace equation $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$, $0 < y < 1$, $0 < x < 1$ subject to the condition $u(x,0) = 10$ and $u(x,1) = 0$, $0 \le x \le 1$ and $u(0,y) = 0 = u(1,y)$, $0 \le y \le 1$. Using the finite difference algorithm.
+
+**Changes for Question 19:**
+
+- Set $a = 0$ and $b = 1$.
+- In the boundary conditions, set `u(i, 1) = 10`, `u(i, n) = 0`, `u(1, j) = 0`, and `u(m, j) = 0`.
+- Since there is no Exact Solution in this question, remove the exact solution loop from Step 5 and keep only `plot(x, u, '-r')`.
+
+```matlab
+% Changes for Question 19:
+a = 0; b = 1;
+
+% In the boundary conditions:
+u(i, 1) = 10;
+u(i, n) = 0;
+u(1, j) = 0;
+u(m, j) = 0;
+
+% In Step 5 (remove the exact solution loop and keep only):
+
+% Step 5: Figure 2 - 2D Numerical Solution Plot
+figure(2);
+h2 = plot(x, u, '-r'); grid on;
+legend(h2(1), {'Numerical Solution'});
+xlabel('X-axis'); ylabel('u(x,y)');
+title('Laplace Equation: Numerical Solution');
+```
+
+## Type 08: Finite Difference Method
+
+### Problem - 20 (Full Question)
+
+Use the finite difference method with $h = 0.1$ to approximate the solution to the boundary value problem $\frac{d^2y}{dx^2} = 2\frac{dy}{dx} - y(x) + xe^x - x$ ; $0 \le x \le 2$, $y(0) = 0$, $y(2) = -4$. Compare the result with the actual solution:
+$y(x) = \frac{1}{6}x^3 e^x - \frac{5}{3}x e^x + 2e^x - x - 2$
+
+### 2. Code with Comments
+
+```matlab
+function finite_difference_20
+clc; clf;  clear all;
+
+% Step 1: Initialize domain, boundary values, and step size
+a = 0; b = 2;                 % Left-->Right boundary (x = 0,x = 2 )
+h = 0.1;                      % Step size
+n = (b - a) / h;              % Number of subintervals
+alpha = 0; beta = -4;         % Boundary condition y(0) = 0 and y(2) = -4
+
+x = linspace(a, b, n+1);      % Spatial grid points
+
+% Step 2: Construct Tridiagonal Matrix A and Right-Hand Side Vector D
+A = zeros(n+1, n+1);
+D = zeros(n+1, 1);
+
+A(1, 1) = 1;            % First row for y(a) = alpha
+A(n+1, n+1) = 1;        % Last row for y(b) = beta
+D(1) = alpha;
+D(n+1) = beta;
+
+for i = 2:n
+    A(i, i-1) = 1 + (h/2) * p(x(i));    % Sub-diagonal coefficient
+    A(i, i)   = -h^2 * q(x(i)) - 2;     % Main diagonal coefficient
+    A(i, i+1) = 1 - (h/2) * p(x(i));    % Super-diagonal coefficient
+    D(i)      = h^2 * r(x(i));          % Right-hand side term
+end
+
+% Step 3: Solve linear system A * y = D
+y = A \ D;
+
+% Step 4: Compute Exact Solution and Absolute Error
+ey = (1/6)*x.^3.*exp(x) - (5/3)*x.*exp(x) + 2*exp(x) - x - 2;
+diff = abs(ey' - y);
+
+disp('Finite Difference Method Results:');
+fprintf('      x        y       y-exact      diff\n');
+disp([x', y, ey', diff]);
+
+% Step 5: Plot Numerical vs Exact Solution
+plot(x, y, '-r', 'LineWidth', 1.5); hold on;
+plot(x, ey, '*y', 'MarkerSize', 6); grid on;
+xlabel('x-axis'); ylabel('y(x)');
+legend('Approximate Solution', 'Exact Solution', 'Location', 'best');
+title('BVP Solution using Finite Difference Method');
+hold off;
+end
+
+% Sub-functions for ODE: y'' = p(x)*y' + q(x)*y + r(x)
+function z1 = p(x)
+    z1 = 2;         %coefficent of y'
+end
+
+function z2 = q(x)
+    z2 = -1;         %coefficent of y
+end
+function z3 = r(x)
+    z3 = x * exp(x) - x;   % all variable without y terms
+end
+```
+
+### 3. Output Section
+
+#### Numerical Output (Command Window)
+
+![MATLAB Command Window output](/numerical_output/p20.PNG)
+
+#### Graphical Output
+
+![MATLAB Graphical output](/figures/Figure_20.png)
+
+## Type 09: Galerkin Method
+
+### Problem - 21 (Full Question)
+
+Use the galerkin method to approximate the solution of the initial value problem $\frac{d^2y}{dx^2} + y + 2x(1-x) = 0$, $0 < x < 1$ subject to the conditions, $y(0) = 0$, $y(1) = \frac{1}{2}$ and the exact solution is,
+$y(x) = 4\cos x - 2x + 2x^2 - \frac{8\cos 1 - 9}{2\sin 1}\sin x - 4$
+
+### 2. Code with Comments
+
+```matlab
+function galerkin_auto_solver_21
+    clc;     clf;   clear all;
+
+    syms x y Dy D2y                 % Symbolic variables (y = y, Dy = y', D2y = y'')
+
+    % ১. মূল সমীকরণটি বাম পাশে এনে (= 0 আকারে) লেখো:
+    ODE_Residual = D2y + y + 2*x*(1 - x);
+
+    % ২. সীমানা (Domain) এবং বাউন্ডারি কন্ডিশন (Boundary Conditions):
+    a = 0;                          % বাম সীমানা (x = 0)
+    b = 1;                          % ডান সীমানা (x = 1)
+    alpha = 0;                      % y(a) = 0
+    beta  = 1/2;                    % y(b) = 1/2
+
+    % ৩. প্রশ্নে দেওয়া Exact Solution (তুলনা করার জন্য):
+    y_exact_expr = 4*cos(x) - 2*x + 2*x^2 - ((8*cos(1) - 9)/(2*sin(1)))*sin(x) - 4;
+
+    % ৪. বেসিস ফাংশনের সংখ্যা (Number of basis functions):
+    n = 6;
+
+    % Step 1: Automatically construct boundary-satisfying function phi_0(x)
+    phi0 = alpha + ((beta - alpha) / (b - a)) * (x - a);
+
+    % Step 2: Automatically generate basis functions phi_j(x) = (x - a)^j * (b - x)
+    c = sym('c', [1, n]);           % Unknown symbolic coefficients [c1, c2, ..., cn]
+    phi = sym(zeros(1, n));
+    y_trial = phi0;                 % Trial solution starts with phi_0(x)
+
+    for j = 1:n
+        phi(j) = ((x - a)^j) * (b - x);
+        y_trial = y_trial + c(j) * phi(j);
+    end
+
+    % Step 3: Compute derivatives of y_trial and substitute into ODE_Residual
+    dy_trial  = diff(y_trial, x);
+    d2y_trial = diff(y_trial, x, 2);
+    R = subs(ODE_Residual, [D2y, Dy, y], [d2y_trial, dy_trial, y_trial]);
+
+    % Step 4: Apply Galerkin condition: int_a^b R(x) * phi_i(x) dx = 0
+    eqns = sym(zeros(n, 1));
+    for i = 1:n
+        eqns(i) = int(R * phi(i), x, a, b) == 0;
+    end
+
+    % Step 5: Convert symbolic equations into Matrix form (A * C = B) and solve
+    [A_sym, B_sym] = equationsToMatrix(eqns, c);
+    A = double(A_sym);              % Numeric stiffness matrix A
+    B = double(B_sym);              % Numeric load vector B
+    C = A \ B;                      % Solve linear system for weights C
+
+    % Step 6: Substitute solved coefficients C into y_trial and evaluate
+    y_approx_sym  = subs(y_trial, c, C.');
+    y_approx_func = matlabFunction(y_approx_sym, 'Vars', x);
+    y_exact_func  = matlabFunction(y_exact_expr, 'Vars', x);
+
+    x_val = linspace(a, b, 20);     % 20 evaluation points in [a, b]
+    yG = y_approx_func(x_val);      % Approximate solution values
+    yE = y_exact_func(x_val);       % Exact solution values
+
+    % Step 7: Display formatted comparison table matching lab output
+    fprintf('     x          approximate      exact        absolute error \n');
+    for i = 1:length(x_val)
+        fprintf('%11.8f    %11.8f    %11.8f    %11.8f\n', ...
+                x_val(i), yG(i), yE(i), abs(yE(i) - yG(i)));
+    end
+
+    % Step 8: Plot Exact vs Galerkin Approximate Solution
+    plot(x_val, yG, '-r', 'LineWidth', 1.5);
+    hold on;       % Galerkin approximation curve
+    plot(x_val, yE, '*y', 'MarkerSize', 8.6);         % Exact solution markers
+
+    xlabel('x');
+    ylabel('y(x)');
+    title('Galerkin Weighted Residual Method');
+    legend('Galerkin Approximation', 'Exact Solution', 'Location', 'best');
+    grid on;
+    hold off;
+end
+```
+
+### 3. Output Section
+
+#### Numerical Output (Command Window)
+
+![MATLAB Command Window output](/numerical_output/p21.PNG)
+
+#### Graphical Output
+
+![MATLAB Graphical output](/figures/Figure_21.png)
