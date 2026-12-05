@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Numerical Methods Laboratory: MATLAB implementations, outputs, and plots by Dhananjoy Chandra Das">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Numerical Methods Laboratory | Dhananjoy Chandra Das</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <style>
+    :root { color-scheme: light; --ink:#172438; --muted:#627087; --blue:#2458a6; --line:#dce4ef; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    .markdown-body h2,.markdown-body h3 { scroll-margin-top:88px; }
+    body { margin:0; color:var(--ink); background:#f4f7fb; font:16px/1.72 "DM Sans",Arial,sans-serif; }
+    .topbar { position:sticky; top:0; z-index:5; background:#ffffffed; border-bottom:1px solid var(--line); backdrop-filter:blur(14px); }
+    .topbar-inner { max-width:1180px; margin:auto; min-height:72px; padding:12px 26px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:#18345d; font:800 15px/1.25 Manrope,Arial,sans-serif; letter-spacing:-.02em; }
+    .brand small { display:block; margin-top:4px; color:var(--muted); font:500 11px/1.3 "DM Sans",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .actions { display:flex; align-items:center; gap:12px; }
+    .action-link,.pdf-button { display:inline-flex; justify-content:center; align-items:center; gap:9px; min-height:42px; padding:0 16px; border:1px solid var(--line); border-radius:9px; color:#254467; background:white; text-decoration:none; font:700 13px "DM Sans",Arial,sans-serif; }
+    .pdf-button { color:#fff; background:var(--blue); border-color:var(--blue); cursor:pointer; box-shadow:0 4px 12px #2458a626; }
+    .pdf-button:hover { background:#194985; }
+    .action-link:hover { background:#f4f7fb; }
+    .hero { max-width:1110px; margin:38px auto 24px; padding:0 24px; }
+    .hero-card { padding:28px 32px; color:white; background:linear-gradient(118deg,#17355f,#2458a6 72%,#397fc2); border-radius:16px; box-shadow:0 12px 35px #18345d24; }
+    .eyebrow { color:#d5e7ff; font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .hero h1 { margin:8px 0 6px; color:white; font:800 clamp(23px,4vw,34px)/1.2 Manrope,Arial,sans-serif; letter-spacing:-.035em; }
+    .hero p { margin:0; color:#e2edfb; font-size:14px; }
+    .page-layout { max-width:1110px; margin:0 auto 42px; padding:0 24px; display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:24px; align-items:start; }
+    .markdown-body { min-width:0; padding:42px 48px; border:1px solid var(--line); border-radius:13px; background:#fff; box-shadow:0 8px 28px #2036530b; overflow:hidden; font-family:"DM Sans",Arial,sans-serif; font-size:15px; line-height:1.75; }
+    .markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4 { color:#17365f; font-family:Manrope,"DM Sans",Arial,sans-serif; line-height:1.32; letter-spacing:-.02em; }
+    .markdown-body h1 { font-size:30px; } .markdown-body h2 { margin-top:2em; padding-bottom:.4em; font-size:23px; border-bottom:1px solid #e7edf4; }
+    .markdown-body h3 { margin-top:1.65em; font-size:18px; } .markdown-body h4 { font-size:15px; }
+    .markdown-body p,.markdown-body li { color:#33445b; }
+    .markdown-body a { color:#2059a1; text-decoration:none; overflow-wrap:anywhere; }
+    .markdown-body a:hover { text-decoration:underline; }
+    .markdown-body img { max-width:100%; height:auto; border-radius:7px; }
+    .markdown-body pre { max-width:100%; overflow-x:auto; padding:17px 19px; border:1px solid #e0e7f0; border-radius:9px; background:#f5f7fa; color:#172438; font:12px/1.6 "IBM Plex Mono",Consolas,monospace; tab-size:4; }
+    .markdown-body pre code { font:inherit; white-space:pre; }
+    .code-card { position:relative; margin:16px 0 22px; }
+    .code-card pre { margin:0; padding-top:43px; }
+    .code-card .code-language { position:absolute; top:13px; left:17px; color:#718096; font:700 10px "DM Sans",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .copy-code { position:absolute; top:9px; right:10px; z-index:1; display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid #d6dee9; border-radius:6px; background:#fff; color:#40546d; font:600 11px "DM Sans",Arial,sans-serif; cursor:pointer; }
+    .copy-code:hover { background:#edf4fc; color:#194985; }
+    .copy-code svg { width:14px; height:14px; }
+    .copy-code.copied { color:#16804a; border-color:#9bd8b8; }
+    .markdown-body .MathJax, .markdown-body mjx-container { color:#172438; }
+    .markdown-body mjx-container:not([display="true"]) { white-space:nowrap; }
+    .markdown-body mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:5px 0; }
+    .markdown-body :not(pre)>code { padding:2px 5px; border-radius:4px; background:#eef3f9; color:#21466f; font: .9em "IBM Plex Mono",Consolas,monospace; }
+    .markdown-body table { display:block; width:100%; overflow-x:auto; border-collapse:collapse; }
+    .markdown-body th,.markdown-body td { padding:8px 11px; border:1px solid #dbe3ed; text-align:left; vertical-align:top; }
+    .markdown-body th { background:#f3f6fa; color:#244366; }
+    .markdown-body blockquote { margin:18px 0; padding:10px 17px; border-left:4px solid #5b8dcc; background:#f4f8fd; color:#41556d; }
+    .markdown-body hr { height:1px; border:0; background:#e2e8f0; }
+    .toc { position:sticky; top:94px; max-height:calc(100vh - 116px); overflow-y:auto; padding:17px; border:1px solid var(--line); border-radius:11px; background:white; scrollbar-width:thin; }
+    .toc h2 { margin:0 0 10px; color:#244366; font:800 12px Manrope,Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .toc a { display:block; padding:5px 0; color:#52647b; font-size:12px; line-height:1.45; text-decoration:none; }
+    .toc a.toc-type { margin-top:9px; color:#1d477c; font-size:11px; font-weight:800; letter-spacing:.035em; }
+    .toc a.toc-problem { padding-left:10px; }
+    .toc a:hover { color:var(--blue); }
+    .footer { max-width:1110px; margin:-20px auto 26px; padding:0 24px; color:#748196; font-size:12px; text-align:center; }
+    .loading { padding:30px; color:var(--muted); }
+    @page { size:A4; margin:17mm 16mm 18mm; }
+    @media print {
+      body { background:#fff; color:#111827; font-size:9pt; line-height:1.48; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .no-print,.topbar,.hero,.toc,.footer { display:none !important; }
+      .page-layout { display:block; max-width:none; margin:0; padding:0; }
+      .markdown-body { max-width:none; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; overflow:visible; font-size:9pt; line-height:1.48; }
+      .markdown-body h1 { font-size:20pt; } .markdown-body h2 { margin-top:1.55em; font-size:15pt; break-after:avoid; }
+      .markdown-body h3 { margin-top:1.3em; font-size:11.5pt; break-after:avoid; } .markdown-body h4 { font-size:10pt; break-after:avoid; }
+      .markdown-body p,.markdown-body li { color:#1f2937; orphans:3; widows:3; }
+      .markdown-body a { color:#17365f; text-decoration:none; }
+      .markdown-body img { max-width:100% !important; max-height:220mm; object-fit:contain; }
+      .code-card { break-inside:auto; }
+      .code-card pre { width:100%; max-width:100%; padding:8px 9px; overflow:visible; white-space:pre; overflow-wrap:normal; word-break:normal; border:1px solid #d7dee8; border-radius:2px; background:#f6f7f9 !important; color:#111827; font:6.2pt/1.3 "IBM Plex Mono","Courier New",monospace; tab-size:4; break-inside:auto; }
+      .copy-code,.code-language { display:none !important; }
+      .markdown-body pre code { font:inherit; white-space:pre; }
+      .markdown-body mjx-container[display="true"] { max-width:100%; overflow:visible; }
+      .markdown-body :not(pre)>code { font-family:"IBM Plex Mono","Courier New",monospace; }
+      .markdown-body table { display:table; width:100%; overflow:visible; table-layout:fixed; font-size:7pt; }
+      .markdown-body th,.markdown-body td { padding:4px 5px; overflow-wrap:anywhere; }
+      .markdown-body blockquote { break-inside:avoid; }
+    }
+    @media(max-width:850px) { .page-layout { grid-template-columns:minmax(0,1fr) 200px; gap:15px; padding:0 16px; } .markdown-body { padding:30px 25px; } .toc { padding:12px; } }
+    @media(max-width:650px) { .topbar-inner { padding:10px 15px; } .brand { font-size:13px; } .hero { margin-top:20px; padding:0 12px; } .hero-card { padding:22px; } .page-layout { display:flex; flex-direction:column; padding:0 12px; } .toc { position:static; order:-1; width:100%; max-height:42vh; } .markdown-body { width:100%; padding:23px 17px; font-size:14px; } .markdown-body pre { font-size:11px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">NUMERICAL METHODS LAB<small>MATLAB coursework · Dhananjoy Chandra Das</small></div>
+      <div class="actions">
+        <a class="action-link" href="https://github.com/dhananjoycd/Problem_Solve_Matlab_RU_4thYear">View README</a>
+        <button class="pdf-button" onclick="downloadPdf(this)" aria-label="Print or save as PDF">↓ &nbsp;Download PDF</button>
+      </div>
+    </div>
+  </header>
+  <section class="hero no-print">
+    <div class="hero-card"><div class="eyebrow">Numerical computing · MATLAB</div><h1>Numerical Methods Laboratory</h1><p>Algorithms, problem statements, MATLAB implementations, numerical outputs, and solution plots.</p></div>
+  </section>
+  <div class="page-layout">
+    <main id="readme" class="markdown-body"><p class="loading">Loading the laboratory report…</p></main>
+    <nav id="toc" class="toc no-print" aria-label="Problem index"><h2>Lab index</h2><div id="toc-links"></div></nav>
+  </div>
+  <footer class="footer no-print">For a PDF, choose <strong>Save as PDF</strong> in your browser’s print dialog. The print layout is set to A4.<br><br><button class="pdf-button" onclick="downloadPdf(this)">↓ &nbsp;Download PDF</button></footer>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath:[['$','$'],['\\(','\\)']], displayMath:[['$$','$$'],['\\[','\\]']], processEscapes:true },
+      chtml: { scale:1, matchFontHeight:false, linebreaks:{ automatic:true, width:'container' } },
+      options: { skipHtmlTags:['script','noscript','style','textarea','pre','code'] },
+      startup: { typeset:false }
+    };
+  </script>
+  <script id="mathjax" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    const mathJaxLoaded = new Promise((resolve, reject) => {
+      const script = document.getElementById('mathjax');
+      script.addEventListener('load', resolve, { once:true });
+      script.addEventListener('error', reject, { once:true });
+    });
+
+    window.reportReady = (async function () {
+      const root = document.getElementById('readme');
+      try {
+        const response = await fetch('./README.md');
+        if (!response.ok) throw new Error('Could not load README.md (' + response.status + ').');
+        const source = await response.text();
+        if (!window.marked) throw new Error('The Markdown display library did not load. Refresh when connected to the internet.');
+        const content = source.replace(/^> \*\*View the full lab as a website or save as PDF:[\s\S]*?(?=^## Type 01:)/m, '');
+        root.innerHTML = marked.parse(content, { gfm:true, breaks:false });
+        root.querySelectorAll('img').forEach(image => {
+          const path = image.getAttribute('src');
+          if (path && path.startsWith('/')) image.src = new URL(path.slice(1), location.href).href;
+        });
+        root.querySelectorAll('a').forEach(link => {
+          const path = link.getAttribute('href');
+          if (path && path.startsWith('/')) link.href = new URL(path.slice(1), location.href).href;
+        });
+        root.querySelectorAll('pre').forEach(pre => {
+          const code = pre.querySelector('code');
+          if (!code) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'code-card';
+          pre.parentNode.insertBefore(wrapper, pre);
+          wrapper.appendChild(pre);
+          const language = code.className.match(/language-([\w-]+)/i);
+          const badge = document.createElement('span');
+          badge.className = 'code-language';
+          badge.textContent = language ? language[1].replaceAll('-', ' ') : 'CODE';
+          wrapper.appendChild(badge);
+          const copy = document.createElement('button');
+          copy.className = 'copy-code';
+          copy.type = 'button';
+          copy.setAttribute('aria-label', 'Copy code');
+          copy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8"/></svg><span>Copy</span>';
+          copy.addEventListener('click', async () => {
+            const text = code.textContent.replace(/\n$/, '');
+            try {
+              await navigator.clipboard.writeText(text);
+            } catch (_) {
+              const field = document.createElement('textarea');
+              field.value = text;
+              field.style.position = 'fixed';
+              field.style.opacity = '0';
+              document.body.appendChild(field);
+              field.select();
+              document.execCommand('copy');
+              field.remove();
+            }
+            const label = copy.querySelector('span');
+            label.textContent = 'Copied!';
+            copy.classList.add('copied');
+            setTimeout(() => { label.textContent = 'Copy'; copy.classList.remove('copied'); }, 1600);
+          });
+          wrapper.appendChild(copy);
+          if (window.hljs) window.hljs.highlightElement(code);
+        });
+
+        const headings = root.querySelectorAll('h2, h3');
+        const links = document.getElementById('toc-links');
+        headings.forEach((heading, index) => {
+          const isType = heading.tagName === 'H2' && /^Type\s+\d+/i.test(heading.textContent.trim());
+          const problem = heading.tagName === 'H3' && heading.textContent.trim().match(/^Problem\s*[-–]?\s*(\d{1,2})(?:\s*\/\s*(\d{1,2}))?/i);
+          if (!isType && !problem) return;
+          if (!heading.id) heading.id = 'section-' + index;
+          const link = document.createElement('a');
+          link.href = '#' + heading.id;
+          link.className = isType ? 'toc-type' : 'toc-problem';
+          link.textContent = isType ? heading.textContent.trim() : 'Problem ' + problem[1].padStart(2, '0') + (problem[2] ? '/' + problem[2].padStart(2, '0') : '');
+          links.appendChild(link);
+        });
+        try {
+          await mathJaxLoaded;
+          await MathJax.startup.promise;
+          await MathJax.typesetPromise([root]);
+        } catch (mathError) {
+          console.warn('Mathematics renderer did not load; showing the original equation notation.', mathError);
+        }
+      } catch (error) {
+        root.textContent = error.message + ' Make sure GitHub Pages is enabled for this repository so index.html and README.md are served together.';
+      }
+    })();
+
+    async function downloadPdf(button) {
+      const originalLabel = button.innerHTML;
+      button.disabled = true;
+      button.textContent = 'Preparing PDF…';
+      try {
+        if (window.reportReady) await window.reportReady;
+        if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+          await MathJax.startup.promise;
+          await MathJax.typesetPromise([document.getElementById('readme')]);
+        }
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll('#readme img'), image => {
+          if (image.complete) return Promise.resolve();
+          return new Promise(resolve => {
+            const finish = () => resolve();
+            image.addEventListener('load', finish, {once:true});
+            image.addEventListener('error', finish, {once:true});
+            setTimeout(finish, 8000);
+          });
+        }));
+        window.print();
+      } finally {
+        button.disabled = false;
+        button.innerHTML = originalLabel;
+      }
+    }
+  </script>
+</body>
+</html>

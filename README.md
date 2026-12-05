@@ -2,9 +2,7 @@
 
 Here is the pdf of index file: [INDEX.pdf](INDEX.pdf)
 
-> **Download a print-ready PDF:** [Open the A4 print view](Printable_README.html) · [View the print helper source](build_printable_pdf.py)
->
-> This opens a print-ready A4 page with page margins and wrapped, monospaced code. Choose **Save as PDF** in the browser dialog. The code remains selectable in the PDF, although the PDF cannot have a clickable copy button.
+> **Website:** [Open the interactive lab](https://dhananjoycd.github.io/Problem_Solve_Matlab_RU_4thYear/)
 ## Type 01: Scalar Initial Value Problem (Classical RK4)
 
 ### 1. Problem - 01 (Full Question)
@@ -1218,11 +1216,6 @@ end
 
 ---
 
-### Download / print this lab as A4 PDF
-
-[**Open the A4 print view and save as PDF**](Printable_README.html)
-
-The print view is sized for A4 paper, uses consistent page margins, and preserves MATLAB code as monospaced text. Long code lines wrap inside the page; if you need to copy code, use the source files linked in this README or select the text in your PDF viewer. In the browser print window, choose **Save as PDF** to download a PDF copy.
 ## About the Author
 
 <div align="center">
