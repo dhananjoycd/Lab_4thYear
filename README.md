@@ -1212,7 +1212,48 @@ end
 
 ![MATLAB Graphical output](/figures/Figure_21.png)
 
----
+# Extra for Practice MM Sir
+
+Here is the Practice sheet of MM sir [01_MM_Sir_Practice_sheet.pdf](01_MM_Sir_Practice_sheet.pdf)
+
+## RK4 Runge Kutta Clasical
+
+```matlab
+%----01---------------
+ey=t.*tan(log(t));
+function z =f(t,y)
+z= 1+(y./t)+(y./t).^2;
+end
+
+%-----02-----
+ey=t-1+exp(-t);
+function z = f(t,y)
+z=t-y;
+end
+
+%-----03-----
+ey=t.^2.*(exp(t)-exp(1));
+function z = f(t,y)
+z=(2./t).*y+t.^2.*exp(t);
+end
+%-----04-----
+ey=-1./t;
+function z = f(t,y)
+z=(1./t.^2)-(y./t)-y.^2;
+end
+%-----05-----
+ey=0.5*sin(2.*t)-(1/3).*cos(3.*t)+(4/3);
+
+function z = f(t,y)
+z=cos(2.*t)+sin(3.*t);
+end
+
+%-----06-----
+ey = 0.5*t.^2 - 0.5*t + (3/4) + (1/4)*exp(-2.*t);
+function z = f(t,y)
+z = -2.*y + t.^2 + 1;
+end
+```
 
 ---
 
